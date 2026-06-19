@@ -1,0 +1,13 @@
+FROM python:3.11-slim
+
+WORKDIR /workspace
+
+# Install test dependencies.
+# Add your project's runtime dependencies here so the generated tests
+# can import the module under test without ImportError.
+RUN pip install --no-cache-dir \
+    pytest>=8.0 \
+    pytest-mock>=3.14 \
+    pytest-cov>=5.0
+
+# No entrypoint — the runner passes the full pytest command at container start.

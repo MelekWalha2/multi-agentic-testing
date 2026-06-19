@@ -1,0 +1,18 @@
+# LLM provider configuration.
+# Supported providers: anthropic, openai
+# Set ANTHROPIC_API_KEY or OPENAI_API_KEY in your environment (see .env.example).
+
+generator:
+  provider: anthropic
+  model: claude-sonnet-4-6
+  temperature: 0.4      # some variance helps explore edge cases across retries
+  max_tokens: 16000
+
+judge:
+  provider: anthropic
+  model: claude-sonnet-4-6
+  temperature: 0.0      # deterministic — identical inputs must yield identical verdicts
+  max_tokens: 4096
+
+max_retries: 3
+sandbox_image: testgen-sandbox:latest
